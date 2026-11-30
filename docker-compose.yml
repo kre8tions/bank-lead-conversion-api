@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    image: bank-lead-api:local
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_API_KEY=dev-key
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+    # Wk3: add `volumes: - ./mlruns:/srv/mlruns` + an mlflow-tracking service
+    #     once the registry hook is enabled (see PLAN.md Wk3).
